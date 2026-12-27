@@ -3,35 +3,45 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  
-  <!-- SEO Meta Tags -->
-  <title>Mert Koçak - Data Scientist Portfolio</title>
-  <meta name="description" content="Mert Koçak - Data Scientist. Machine Learning, Data Science ve Yapay Zeka alanlarında uzman. Python, Deep Learning ve Big Data projeleri.">
-  <meta name="keywords" content="Mert Koçak, Data Scientist, Machine Learning, Python, Data Science, Yapay Zeka, AI">
-  <meta name="author" content="Mert Koçak">
-  
-  <!-- Open Graph / Facebook / WhatsApp -->
-  <meta property="og:type" content="website">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    try {
+      if (localStorage.getItem('mert-theme') === 'day') document.documentElement.dataset.theme = 'day';
+    } catch { /* Keep the dark default when storage is disabled. */ }
+  </script>
+  <title>Mert Koçak | Data Scientist · Retail AI &amp; Machine Learning</title>
+  <meta name="description" content="Explore Mert Koçak’s work at COLIN’S on multilingual product content, customer analytics and retail data pipelines with Python, Azure and BigQuery.">
+  <link rel="canonical" href="https://benmertkocak.github.io/">
+  <meta property="og:type" content="profile">
   <meta property="og:url" content="https://benmertkocak.github.io/">
-  <meta property="og:title" content="Mert Koçak - Data Scientist">
-  <meta property="og:description" content="Data Scientist | Machine Learning, AI ve Data Science uzmanı. Python, Deep Learning ve Big Data projeleri.">
-  <meta property="og:image" content="https://benmertkocak.github.io/assets/images/mertkocak.jpg">
-  
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://benmertkocak.github.io/">
-  <meta property="twitter:title" content="Mert Koçak - Data Scientist">
-  <meta property="twitter:description" content="Data Scientist | Machine Learning, AI ve Data Science uzmanı. Python, Deep Learning ve Big Data projeleri.">
-  <meta property="twitter:image" content="https://benmertkocak.github.io/assets/images/mertkocak.jpg">
+  <meta property="og:title" content="Mert Koçak | Data Scientist · Retail AI &amp; Machine Learning">
+  <meta property="og:description" content="Explore Mert Koçak’s work at COLIN’S on multilingual product content, customer analytics and retail data pipelines with Python, Azure and BigQuery.">
+  <meta property="og:image" content="https://benmertkocak.github.io/assets/images/profile.jpg">
+  <meta property="og:image:alt" content="Mert Koçak">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Mert Koçak | Data Scientist · Retail AI &amp; Machine Learning">
+  <meta name="twitter:description" content="Explore Mert Koçak’s work at COLIN’S on multilingual product content, customer analytics and retail data pipelines with Python, Azure and BigQuery.">
+  <meta name="twitter:image" content="https://benmertkocak.github.io/assets/images/profile.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Mert Koçak",
+    "jobTitle": "Data Scientist",
+    "url": "https://benmertkocak.github.io/",
+    "image": "https://benmertkocak.github.io/assets/images/profile.jpg",
+    "sameAs": [
+      "https://github.com/benmertkocak",
+      "https://www.linkedin.com/in/mert-kocak/",
+      "https://www.kaggle.com/benmertkocak",
+      "https://medium.com/@benmertkocak"
+    ]
+  }
+}
+  </script>
 
-  <!--
-    - favicon
-  -->
   <link rel="icon" type="image/x-icon" href="./assets/images/favicon.ico">
   <link rel="icon" type="image/png" sizes="16x16" href="./assets/images/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
@@ -40,89 +50,17 @@
   <link rel="icon" type="image/png" sizes="512x512" href="./assets/images/android-chrome-512x512.png">
   <link rel="manifest" href="./assets/images/site.webmanifest">
 
-  <!--
-    - custom css link
-  -->
   <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/lighting.css">
 
-  <!--
-    - google font link
-  -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <style>
-    /* Sayfa yüklenirken scroll pozisyonunu kontrol et */
-    html {
-      scroll-behavior: auto !important;
-      overflow-x: hidden;
-    }
-    
-    /* Particles.js için temel stiller */
-    body {
-      position: relative;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-    
-    /* Sayfa yüklenene kadar scroll'u kontrol et */
-    body.loading {
-      overflow: hidden !important;
-    }
-    #particles-js {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100vh;
-      background-color: #000000;
-      z-index: -1;
-    }
-    
-    /* Arka plan renkleri */
-    .sidebar, .main-content, .navbar, .article-title, .about, .resume, .portfolio, .blog, .contact {
-      background-color: #1d1d1d !important;
-    }
-    .service-item, .timeline-item, .clients-item, .project-item, .testimonials-item, .blog-post-item,
-    .content-card {
-      background-color: #1d1d1d !important;
-    }
-    .modal-container {
-      background-color: #1d1d1d !important;
-    }
-    .skills-list {
-      background-color: #1d1d1d !important;
-    }
-    
-    /* Responsive düzenlemeler - Mobil görünüm */
-    @media (max-width: 1249px) {
-      .sidebar {
-        position: static;
-        flex-shrink: 0;
-      }
-      .main-content {
-        margin-top: 15px;
-      }
-    }
-    
-    /* Masaüstü görünümü düzenlemeleri */
-    @media (min-width: 1250px) {
-      /* CSS dosyasındaki flex düzenini kullan, override yapma */
-      main {
-        position: relative;
-        z-index: 2;
-        background: transparent;
-      }
-      article {
-        background: transparent;
-      }
-    }
-  </style>
 </head>
 
 <body>
-  <div id="particles-js"></div>
+  <div id="particles-js" aria-hidden="true"></div>
 
   <!--
     - #MAIN
@@ -136,10 +74,23 @@
 
     <aside class="sidebar" data-sidebar>
 
+      <button class="light-pull" type="button" aria-label="Day mode" aria-pressed="false"
+              title="Pull or click to switch to day mode">
+        <span class="cord" aria-hidden="true">
+          <span class="pendant">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path class="moon" d="M20.5 14.2A9 9 0 0 1 9.8 3.5a8.8 8.8 0 1 0 10.7 10.7ZM17 3v5m-2.5-2.5h5"/>
+              <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+            </svg>
+          </span>
+        </span>
+      </button>
+
       <div class="sidebar-info">
 
         <figure class="avatar-box">
-          <img src="./assets/images/mertkocak.jpg" alt="Mert Kocak" width="80">
+          <span class="portrait-scan" aria-hidden="true"></span>
+          <img src="./assets/images/profile.jpg" alt="Mert Koçak" width="80" height="107" fetchpriority="high">
         </figure>
 
         <div class="info-content">
@@ -148,7 +99,7 @@
           <p class="title">DATA SCIENTIST</p>
         </div>
 
-        <button class="info_more-btn" data-sidebar-btn>
+        <button class="info_more-btn" aria-label="Toggle contact details" aria-expanded="false" data-sidebar-btn>
           <span>Show Contacts</span>
 
           <ion-icon name="chevron-down"></ion-icon>
@@ -171,35 +122,7 @@
             <div class="contact-info">
               <p class="contact-title">Email</p>
 
-              <a href="mailto:merrtkocak@outlook.com" class="contact-link">merrtkocak@outlook.com</a>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Phone</p>
-
-              <a href="tel:+905443632457" class="contact-link">+90 (544) 363 2457</a>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="calendar-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Birthday</p>
-
-              <time datetime="1999-08-24">August 24, 1999</time>
+              <a href="mailto:merrtkocak@outlook.com" class="contact-link">merrtkocak@<wbr>outlook.com</a>
             </div>
 
           </li>
@@ -224,17 +147,17 @@
         <div class="social-links">
           <ul>
             <li>
-              <a href="https://www.linkedin.com/in/mert-kocak/" target="_blank" title="LinkedIn Profile">
+              <a href="https://www.linkedin.com/in/mert-kocak/" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile">
                 <ion-icon name="logo-linkedin"></ion-icon>
               </a>
             </li>
             <li>
-              <a href="https://www.github.com/benmertkocak" target="_blank" title="GitHub Profile">
+              <a href="https://github.com/benmertkocak" target="_blank" rel="noopener noreferrer" title="GitHub Profile">
                 <ion-icon name="logo-github"></ion-icon>
               </a>
             </li>
             <li>
-              <a href="https://www.kaggle.com/benmertkocak" target="_blank" title="Kaggle Profile">
+              <a href="https://www.kaggle.com/benmertkocak" target="_blank" rel="noopener noreferrer" title="Kaggle Profile">
                 <ion-icon name="analytics-outline"></ion-icon>
               </a>
             </li>
@@ -246,10 +169,6 @@
       </div>
 
     </aside>
-
-
-
-
 
     <!--
       - #main-content
@@ -268,17 +187,16 @@
         </header>
 
         <section class="about-text">
+          <p class="greeting" hidden></p>
           <p>
-            During my university education, I explored various programming languages and took part in
-            numerous projects. After graduation, my interest turned towards Python, data science, machine
-            learning and artificial intelligence. This journey led me to take various trainings in these fields
-            and take part in effective projects. During my trainings and projects, I had the opportunity to
-            meet a wide network. I am actively doing projects and participating in competitions in python,
-            machine learning and data science. As an effective, disciplined, dedicated and teamwork-loving
-            person, I want to create added value and improve myself while working.
+            I’m a data scientist at COLIN’S, part of Eroğlu Holding. I build AI tools for retail teams, from
+            writing product descriptions in six languages to answering customer questions on online marketplaces.
+          </p>
+          <p>
+            I work with Python, SQL, Microsoft Azure and Google BigQuery. I hold a master’s degree in
+            Data Science from Ondokuz Mayıs University.
           </p>
         </section>
-
 
         <!--
           - service
@@ -286,116 +204,104 @@
 
         <section class="service">
 
-          <h3 class="h3 service-title">What i'm doing</h3>
+          <h3 class="h3 service-title">Selected work at COLIN’S</h3>
 
           <ul class="service-list">
-
             <li class="service-item">
-
               <div class="service-icon-box">
-                <img src="./assets/images/icon-design.svg
-                " alt="Data Analysis icon" width="40">
+                <ion-icon aria-hidden="true" name="camera-outline"></ion-icon>
               </div>
-
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Data Analysis & Exploration</h4>
-
-                <p class="service-item-text">
-                  Collecting, cleaning, and transforming raw data into meaningful insights.
-                </p>
+                <h4 class="h4 service-item-title">AiFit Studio · AI fashion photography</h4>
+                <p class="service-result">Catalog images in minutes instead of hours</p>
+                <p class="service-item-text">I built a studio where marketing and e-commerce teams can turn a product photo into on-model shots, styled outfits and videos. The team can check how closely each image matches the garment, approve it and track production costs without booking a new shoot for every variation.</p>
               </div>
-
             </li>
-
             <li class="service-item">
-
               <div class="service-icon-box">
-                <img src="./assets/images/icon-dev.svg" alt="Machine Learning icon" width="40">
+                <ion-icon aria-hidden="true" name="analytics-outline"></ion-icon>
               </div>
-
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Machine Learning Model Development</h4>
-
-                <p class="service-item-text">
-                  Building, training, and evaluating predictive models for various tasks.
-                </p>
+                <h4 class="h4 service-item-title">XScout · Competitive intelligence dashboard</h4>
+                <p class="service-result">About 82,000 active products in one weekly view</p>
+                <p class="service-item-text">I built a dashboard that shows pricing and merchandising teams where COLIN’S sits relative to the market. It ranks the week’s biggest changes in prices, discounts and collections, so teams can see which categories need attention first. Size sellouts offer an early signal of demand.</p>
               </div>
-
             </li>
-
             <li class="service-item">
-
               <div class="service-icon-box">
-                <img src="./assets/images/icon-app.svg" alt="Data Visualization icon" width="40">
+                <ion-icon aria-hidden="true" name="chatbubbles-outline"></ion-icon>
               </div>
-
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Data Visualization</h4>
-
-                <p class="service-item-text">
-                  Creating compelling visualizations to communicate complex data patterns.
-                </p>
+                <h4 class="h4 service-item-title">Marketplace customer Q&amp;A</h4>
+                <p class="service-result">5,000+ Trendyol questions processed in 90 days</p>
+                <p class="service-item-text">I built an assistant for Trendyol and Hepsiburada that identifies what a shopper is asking and selects an approved reply. The Trendyol integration checks for new questions every 12 minutes and looks up details like fabric or fit in product records. It withholds uncertain answers and saves the support team repeated lookups.</p>
               </div>
-
             </li>
-
             <li class="service-item">
-
               <div class="service-icon-box">
-                <img src="./assets/images/icon-photo.svg" alt="Big Data icon" width="40">
+                <ion-icon aria-hidden="true" name="pricetags-outline"></ion-icon>
               </div>
-
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Big Data Processing</h4>
-
-                <p class="service-item-text">
-                  Handling and processing large datasets using appropriate tools and technologies.
-                </p>
+                <h4 class="h4 service-item-title">LOFT product naming for search and AI</h4>
+                <p class="service-result">New names published for 68,000+ SKUs</p>
+                <p class="service-item-text">I built a naming engine that replaces internal abbreviations and repeated words with the details shoppers search for, such as fit, cut and waist height. It writes names directly to the ERP system, giving LOFT a consistent catalog for search engines and AI assistants without thousands of manual edits.</p>
               </div>
-
             </li>
-
             <li class="service-item">
-
               <div class="service-icon-box">
-                <img src="./assets/images/brain.svg" alt="Brain icon" width="40">
+                <ion-icon aria-hidden="true" name="language-outline"></ion-icon>
               </div>
-
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Artificial Intelligence</h4>
-
-                <p class="service-item-text">
-                  Developing and applying AI algorithms and models to solve complex problems.
-                </p>
+                <h4 class="h4 service-item-title">COLIN’S multilingual product content</h4>
+                <p class="service-result">Six languages from one Turkish description</p>
+                <p class="service-item-text">I co-led the development of a weekly workflow that adapts product copy for English, Russian, Ukrainian, French, Arabic and Romanian readers. A second AI model checks details such as materials and corrects errors before approved copy reaches Microsoft Fabric. This removed routine translation and upload work for international launches.</p>
               </div>
-
             </li>
-
             <li class="service-item">
-
               <div class="service-icon-box">
-                <img src="./assets/images/icon-crm.svg" alt="CRM icon" width="40">
+                <ion-icon aria-hidden="true" name="document-text-outline"></ion-icon>
               </div>
-
               <div class="service-content-box">
-                <h4 class="h4 service-item-title">Customer Relationship Management</h4>
-
-                <p class="service-item-text">
-                  Implementing and managing CRM systems to enhance customer interactions and business processes.
-                </p>
+                <h4 class="h4 service-item-title">COLIN’S product descriptions</h4>
+                <p class="service-result">Hundreds of new arrivals covered every two weeks</p>
+                <p class="service-item-text">I co-led a system that finds products missing descriptions and combines photos with ERP records to write Turkish copy for apparel, denim and accessories. It publishes through the existing catalog system, giving shoppers clear details about each item while keeping the brand’s voice consistent across categories.</p>
               </div>
-
             </li>
-
+            <li class="service-item">
+              <div class="service-icon-box">
+                <ion-icon aria-hidden="true" name="shirt-outline"></ion-icon>
+              </div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">LOFT product descriptions</h4>
+                <p class="service-result">From product photos to published copy without spreadsheet uploads</p>
+                <p class="service-item-text">I co-developed LOFT’s writing workflow to combine fabric composition tables, product images and ERP attributes. Every two weeks it fills gaps in the online catalog with category-specific Turkish descriptions. Shoppers get clearer fabric and design details, and the team no longer has to reconcile three sources by hand.</p>
+              </div>
+            </li>
+            <li class="service-item">
+              <div class="service-icon-box">
+                <ion-icon aria-hidden="true" name="trending-up-outline"></ion-icon>
+              </div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Competitor price and assortment tracking</h4>
+                <p class="service-result">12 brands tracked across Türkiye and Russia</p>
+                <p class="service-item-text">I built the weekly data pipeline behind our market comparisons. It brings prices, promotions, availability and sizing into BigQuery and uses FashionCLIP to identify styles in product photos. Buyers can trace when competitors started discounting and spot emerging styles without checking each site individually.</p>
+              </div>
+            </li>
+            <li class="service-item">
+              <div class="service-icon-box">
+                <ion-icon aria-hidden="true" name="star-half-outline"></ion-icon>
+              </div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Marketplace review analytics</h4>
+                <p class="service-result">Two brands and three storefronts in one dataset</p>
+                <p class="service-item-text">I automated weekly review collection for COLIN’S and LOFT across Trendyol and Hepsiburada. Matching each review to an ERP product code and removing duplicates lets teams trace recurring feedback to a specific item, week or brand without copying comments into spreadsheets.</p>
+              </div>
+            </li>
           </ul>
 
         </section>
 
       </article>
-
-
-
-
 
       <!--
         - #RESUME
@@ -423,7 +329,7 @@
 
               <h4 class="h4 timeline-item-title">Ondokuz Mayıs University</h4>
 
-              <span>February 2024 - July 2025</span>
+              <span>February 2024 - June 2025</span>
 
               <p class="timeline-text">
                 Master's Degree, Data Science - Samsun, Turkey
@@ -473,45 +379,34 @@
 
             <li class="timeline-item">
 
-              <h4 class="h4 timeline-item-title">COLIN'S – Data Scientist</h4>
+              <h4 class="h4 timeline-item-title">Eroğlu Holding, COLIN’S – Data Scientist</h4>
 
-              <span>April 2024 – NOW</span>
+              <span>April 2024 – Present</span>
 
               <p class="timeline-text">
-                <!-- Açıklama görselde yoktu, boş bırakılıyor veya isterseniz ekleyebiliriz -->
-              </p>
+                I develop models for customer segmentation and personalization, automate product content with language models, and deploy data pipelines and dashboards on Azure and BigQuery.</p>
 
             </li>
 
             <li class="timeline-item">
 
-              <h4 class="h4 timeline-item-title">BILISIM SCHOOL – Python Tutor (Freelance)</h4>
+              <h4 class="h4 timeline-item-title">Bilişim School – Python Tutor (Freelance)</h4>
 
-              <span>December 2023 – March 2024</span>
+              <span>December 2023 – April 2024</span>
 
               <p class="timeline-text">
-                <!-- Açıklama görselde yoktu, boş bırakılıyor veya isterseniz ekleyebiliriz -->
-              </p>
+                I continued teaching Python on a freelance basis.</p>
 
             </li>
 
              <li class="timeline-item">
 
-              <h4 class="h4 timeline-item-title">BILISIM SCHOOL – Python Tutor</h4>
+              <h4 class="h4 timeline-item-title">Bilişim School – Python Tutor</h4>
 
               <span>August 2023 – December 2023</span>
 
               <p class="timeline-text">
-                I have taught Python language and basic programming to students. I have guided students at different
-                levels from beginner to advanced.
-                By emphasizing practical applications while learning Python, I helped students develop skills to solve
-                real-world problems. I encouraged students to develop projects by adopting a project-based learning
-                approach.
-                I taught students debugging skills in Python code and strategies to make their code more efficient. I
-                used Python's debugging tools and profiling techniques.
-                I have participated and contributed to open source Python projects to support my own development
-                and contribute to the Python community.
-              </p>
+                I taught Python through practical projects and showed students how to debug, profile and optimize their code.</p>
 
             </li>
 
@@ -520,10 +415,10 @@
         </section>
 
         <section class="skill">
-
           <h3 class="h3 skills-title">My skills</h3>
-
-          <ul class="skills-list content-card" style="height: auto !important; min-height: 100%;">
+          <p class="timeline-text">Python, SQL, R and C++ · LLMs, computer vision and predictive modeling ·
+            Azure Container Apps, Docker, CI/CD, BigQuery, SQL Server and Microsoft Fabric</p><br>
+          <ul class="skills-list content-card">
 
             <li class="skills-item">
 
@@ -605,13 +500,25 @@
 
           </ul>
 
+          <h3 class="h3 stack-title">Tech Stack</h3>
+          <dl class="tech-stack">
+              <div><dt><ion-icon aria-hidden="true" name="code-slash-outline"></ion-icon>Languages</dt>
+                <dd><span>Python</span><span>SQL</span><span>R</span><span>C++</span></dd>
+              </div>
+              <div><dt><ion-icon aria-hidden="true" name="git-network-outline"></ion-icon>AI &amp; ML</dt>
+                <dd><span>TensorFlow</span><span>scikit-learn</span><span>CatBoost</span><span>OpenCV</span><span>FashionCLIP</span></dd>
+              </div>
+              <div><dt><ion-icon aria-hidden="true" name="server-outline"></ion-icon>Data</dt>
+                <dd><span>BigQuery</span><span>SQL Server</span><span>Microsoft Fabric</span><span>Pandas</span><span>NumPy</span></dd>
+              </div>
+              <div><dt><ion-icon aria-hidden="true" name="cloud-outline"></ion-icon>Cloud &amp; MLOps</dt>
+                <dd><span>Azure Container Apps</span><span>Azure Pipelines</span><span>Docker</span><span>Google Cloud</span></dd>
+              </div>
+          </dl>
+
         </section>
 
       </article>
-
-
-
-
 
       <!--
         - #PORTFOLIO
@@ -641,15 +548,17 @@
 
             <li class="filter-item">
               <button data-filter-btn>Python</button>
+              </li>
+              <li class="filter-item"><button data-filter-btn>Other</button>
             </li>
 
           </ul>
 
           <div class="filter-select-box">
 
-            <button class="filter-select" data-select>
+            <button class="filter-select" data-select aria-expanded="false">
 
-              <div class="select-value" data-selecct-value>Select category</div>
+              <div class="select-value" data-select-value>All</div>
 
               <div class="select-icon">
                 <ion-icon name="chevron-down"></ion-icon>
@@ -674,6 +583,8 @@
               <li class="select-item">
                 <button data-select-item>Python</button>
               </li>
+              <li class="select-item"><button data-select-item>Other</button>
+              </li>
 
             </ul>
 
@@ -691,10 +602,6 @@
 
       </article>
 
-
-
-
-
       <!--
         - #BLOG
       -->
@@ -708,7 +615,7 @@
         <section class="blog-posts">
 
           <ul class="blog-posts-list" id="blog-posts-list">
-            <!-- Blog yazıları JavaScript ile yüklenecek -->
+            <li class="feed-status">Loading Medium posts…</li>
           </ul>
 
           <!-- Pagination Controls -->
@@ -717,10 +624,6 @@
         </section>
 
       </article>
-
-
-
-
 
       <!--
         - #CONTACT
@@ -735,7 +638,7 @@
         <section class="mapbox" data-mapbox>
           <figure>
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d385398.5897809314!2d28.731994399999998!3d41.0049823!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14caa7040068086b%3A0xe1ccfe98bc01b0d0!2zxLBzdGFuYnVs!5e0!3m2!1str!2str!4v1716523456789!5m2!1str!2str"
+              title="Map of Samsun, Turkey" src="https://www.google.com/maps?q=Samsun%2C%20Turkey&amp;output=embed"
               width="400" height="300" loading="lazy"></iframe>
           </figure>
         </section>
@@ -748,28 +651,31 @@
 
             <div class="input-wrapper">
               <label>
-                
-                <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
+
+                <input type="text" name="fullname" class="form-input" aria-label="Full name" placeholder="Full name" required data-form-input>
               </label>
               <label>
-                
-                <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
+
+                <input type="email" name="email" class="form-input" aria-label="Email address" placeholder="Email address" required data-form-input>
               </label>
             </div>
 
             <label>
-              
-              <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
+
+              <textarea name="message" class="form-input" aria-label="Your Message" placeholder="Your Message" required data-form-input></textarea>
             </label>
 
             <input type="hidden" name="_redirect" value="#contact">
-            <button class="form-btn" type="submit" data-form-btn>
+            <button class="form-btn" type="submit" data-form-btn disabled>
               <ion-icon name="paper-plane"></ion-icon>
               <span>Send Message</span>
             </button>
           </form>
 
-          <div class="form-message" style="display: none; text-align: center; padding: 20px; background-color: var(--eerie-black-2); border-radius: 14px; margin-top: 20px;">
+          <div class="form-message" role="status" style="display: none; text-align: center; padding: 20px; background-color: var(--eerie-black-2); border-radius: 14px; margin-top: 20px;">
+            <div class="sent-mark" aria-hidden="true">
+              <svg viewBox="0 0 100 100"><path d="M20 52 L41 73 L80 30"/></svg>
+            </div>
             <h3 class="h3" style="color: var(--vegas-gold);">Thank You!</h3>
             <p style="color: var(--light-gray);">Your message has been sent successfully.</p>
           </div>
@@ -810,94 +716,13 @@
 
   </main>
 
-
-
-
-
-
-  <!--
-    - custom js link
-  -->
+  <script src="./assets/js/lighting.js"></script>
   <script src="./assets/js/script.js"></script>
 
-  <!--
-    - ionicon link
-  -->
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
 
-  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-  <script>
-    particlesJS('particles-js', {
-      particles: {
-        number: {
-          value: 80,
-          density: {
-            enable: true,
-            value_area: 800
-          }
-        },
-        color: {
-          value: ['#2196f3', '#e91e63', '#00bcd4', '#ff9800', '#4caf50']
-        },
-        shape: {
-          type: 'circle',
-        },
-        opacity: {
-          value: 9,
-          random: false,
-          anim: {
-            enable: false,
-          }
-        },
-        size: {
-          value: 7,
-          random: true,
-        },
-        line_linked: {
-          enable: true,
-          distance: 150,
-          color: '#808080',
-          opacity: 1,
-          width: 1
-        },
-        move: {
-          enable: true,
-          speed: 5,
-          direction: 'none',
-          random: false,
-          straight: false,
-          out_mode: 'out',
-          bounce: false,
-        }
-      },
-      interactivity: {
-        detect_on: 'window',
-        events: {
-          onhover: {
-            enable: true,
-            mode: 'repulse'
-          },
-          onclick: {
-            enable: true,
-            mode: 'push'
-          },
-          resize: true
-        },
-        modes: {
-          repulse: {
-            distance: 60,
-            duration: 0.5
-          },
-          push: {
-            particles_nb: 3
-          }
-        }
-      },
-      retina_detect: true
-    });
-  </script>
-
+  <script defer src="./assets/js/background.js"></script>
 </body>
 
 </html>
