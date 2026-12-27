@@ -1,0 +1,3 @@
+# The Pages template renders index.html, which also works as a local preview.
+exclude:
+  - index.html
