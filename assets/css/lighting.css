@@ -116,39 +116,43 @@
 :focus-visible { outline: 2px solid var(--orange-yellow-crayola); outline-offset: 3px; }
 ::selection { background: #f4c974; color: #211d15; }
 
-/* The chain stretches while the brass weight stays the same size. */
 button.light-pull {
   --length: 66px;
   position: absolute; top: 0; right: 8px; width: 46px; height: calc(var(--length) + 44px);
   z-index: 12; touch-action: none !important; user-select: none; cursor: grab;
   -webkit-user-select: none; border-radius: 22px; outline-offset: -3px;
 }
-.cord {
-  pointer-events: none; position: absolute; top: 0; left: 50%; width: 2px;
-  height: calc(var(--length) + var(--pull,0px)); transform-origin: top center;
-  background: repeating-linear-gradient(#f6d18b 0 2px,#956827 2px 4px);
-  transition: height .48s cubic-bezier(.22,1.65,.36,1);
+.light-pull::before {
+  content: ""; position: absolute; left: 50%; transform: translateX(-50%); top: 0;
+  width: 14px; height: 6px; border-radius: 0 0 5px 5px; z-index: 1;
+  background: linear-gradient(90deg,#745025,#ffdf96 30%,#b17c38 62%,#613d1d 90%,#efbd72);
+  box-shadow: 0 2px 3px #321b0033;
 }
-.cord::before {
-  content: ""; position: absolute; left: -5px; top: 0; width: 12px; height: 5px;
-  background: linear-gradient(90deg,#956827,#ffe1a4,#956827); border-radius: 0 0 4px 4px;
+.cord {
+  pointer-events: none; position: absolute; top: 0; left: calc(50% - 2px); width: 4px;
+  height: calc(var(--length) + var(--pull,0px)); transform-origin: top center;
+  background:
+    radial-gradient(circle at 40% 33%,#fff0bc,#c5934e 27%,#70431a 46%,transparent 52%) 0 0/4px 5px,
+    linear-gradient(#ae8349,#875325) center/1px 100% no-repeat;
 }
 .pendant {
-  position: absolute; top: 100%; left: -16px; width: 34px; height: 34px;
-  display: grid; place-items: center; border-radius: 50%;
-  color: #ffda8a; background: radial-gradient(circle at 35% 25%,#473a27,#161411 80%);
-  border: 1px solid #d9af62; box-shadow: 0 4px 9px #25150042,0 0 19px #efaf412b;
+  position: absolute; top: 100%; left: -14px; width: 32px; height: 43px;
+  pointer-events: auto; color: #dbbd86;
 }
-.pendant svg { width: 21px; height: 21px; }
-.pendant .sun, [data-theme="day"] .moon { display: none; }
-[data-theme="day"] .sun { display: block; }
-[data-theme="day"] .pendant {
-  background: radial-gradient(circle at 38% 29%,#fffbea,#ffcf63);
-  color: #734000; box-shadow: 0 0 15px #ffcb48a6,0 0 48px 18px #ffc13b44;
+.pendant svg {
+  position: relative; width: 100%; height: 100%; filter: drop-shadow(1px 3px 2px #32160040);
 }
-.light-pull:hover .pendant { box-shadow: 0 0 20px #f9b94285; }
+.filament { stroke: #ca9251; }
+.pendant::before {
+  content: ""; position: absolute; left: 50%; top: 63%; transform: translate(-50%,-50%);
+  width: 148px; height: 148px; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle,#fffef1 3%,#ffed98 10%,#ffc2409c 17%,#ffbb303b 37%,transparent 70%);
+}
+.light-pull:hover .pendant::before { opacity: .18; }
+[data-theme="day"] .light-pull .pendant::before { opacity: 1; }
+[data-theme="day"] .pendant { color: #e4a736; }
+[data-theme="day"] .filament { stroke: white; filter: drop-shadow(0 0 2px #ff9800); }
 .light-pull.dragging { cursor: grabbing; }
-.dragging .cord { transition: none; }
 @media (max-width: 1249px) {
   button.light-pull { --length: 22px; top: 39px; right: 3px; }
 }
@@ -163,7 +167,6 @@ button.light-pull {
 }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 @media (prefers-reduced-motion: reduce) {
-  .cord { transition: none; }
   .service-item:hover { transform: none; }
 }
 #particles-js canvas { display: block; width: 100%; height: 100%; }

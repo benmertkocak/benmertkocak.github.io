@@ -41,29 +41,63 @@
     finally { await transition.finished; switching = false; }
   }
 
+  const cord = handle.querySelector('.cord');
+  let angle = 0, extension = 0, frame = 0;
+
+  function pose(a, length) {
+    angle = a;
+    extension = length;
+    cord.style.transform = 'rotate(' + a + 'rad)';
+    cord.style.setProperty('--pull', length + 'px');
+  }
+
+  // The reel retracts faster than the bulb swings. Both decay independently.
+  function settle(speed = 0) {
+    cancelAnimationFrame(frame);
+    if (reduced.matches) return pose(0, 0);
+    const start = performance.now();
+    const a = angle, stretch = extension;
+    const frequency = Math.sqrt(9000 / (handle.offsetHeight - 16));
+    function tick(now) {
+      const t = Math.max(0, now - start) / 1000;
+      if (t > (a || speed ? 1.8 : .7) || reduced.matches) return pose(0, 0);
+      const swing = a * Math.cos(frequency * t) + (speed + 3.5 * a) / frequency * Math.sin(frequency * t);
+      pose(swing * Math.exp(-3.5 * t), stretch * Math.exp(-10 * t) * Math.cos(17 * t));
+      frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+  }
+
   handle.addEventListener('pointerdown', event => {
     if (event.button !== 0 || !event.isPrimary || drag) return;
+    cancelAnimationFrame(frame);
     ignoreClick = false;
-    drag = { id: event.pointerId, y: event.clientY, moved: false };
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false,
+      time: event.timeStamp, speed: 0, angle, extension, radius: handle.offsetHeight - 16 };
     handle.setPointerCapture(event.pointerId);
     handle.classList.add('dragging');
   });
 
   handle.addEventListener('pointermove', event => {
     if (event.pointerId !== drag?.id) return;
-    const distance = event.clientY - drag.y;
-    if (Math.abs(distance) > 6) drag.moved = true;
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    if (Math.hypot(dx, dy) > 6) drag.moved = true;
     const limit = innerWidth < 1250 ? 24 : 52;
-    handle.style.setProperty('--pull', Math.min(limit, Math.max(0, distance * .75)) + 'px');
+    const length = Math.min(limit, Math.max(0, drag.extension + dy * .75));
+    const a = Math.max(-.55, Math.min(.55, drag.angle - Math.atan2(dx, drag.radius + length)));
+    const dt = Math.max(8, event.timeStamp - drag.time);
+    drag.speed = Math.max(-3, Math.min(3, (a - angle) * 1000 / dt));
+    drag.time = event.timeStamp;
+    pose(a, length);
   });
 
   function release(event) {
     if (event.pointerId !== drag?.id) return;
     const pulled = event.clientY - drag.y >= 18;
     ignoreClick = drag.moved || pulled;
+    settle(event.timeStamp - drag.time < 80 ? drag.speed : 0);
     drag = null;
     handle.classList.remove('dragging');
-    handle.style.removeProperty('--pull');
     if (pulled && event.type === 'pointerup') toggle();
   }
 
@@ -73,8 +107,8 @@
   handle.addEventListener('click', event => {
     if (event.detail && ignoreClick) return;
     if (!reduced.matches) {
-      pendant.animate({ transform: ['translateY(0)', 'translateY(9px)', 'translateY(0)'] },
-        { duration: 280, easing: 'ease-out' });
+      pose(angle, 10);
+      settle(.45);
     }
     toggle();
   });
