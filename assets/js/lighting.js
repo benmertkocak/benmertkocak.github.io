@@ -134,16 +134,71 @@
   social.addEventListener('pointercancel', resetIcons);
   reduced.addEventListener('change', resetIcons);
 
-  for (const card of document.querySelectorAll('.service-item')) {
-    card.addEventListener('pointermove', event => {
-      if (reduced.matches || event.pointerType !== 'mouse') return;
-      const bounds = card.getBoundingClientRect();
-      card.style.setProperty('--x', (event.clientX - bounds.left) + 'px');
-      card.style.setProperty('--y', (event.clientY - bounds.top) + 'px');
-    });
-    card.addEventListener('pointerleave', () => {
-      card.style.removeProperty('--x');
-      card.style.removeProperty('--y');
-    });
+  const portrait = document.querySelector('.avatar-box');
+  let audio;
+  async function scanSound() {
+    if (!window.AudioContext || navigator.userActivation?.hasBeenActive === false) return;
+    const started = performance.now();
+    try {
+      audio ??= new AudioContext();
+      if (audio.state !== 'running') await audio.resume();
+      // A blocked hover must never replay later when the page receives a click.
+      if (performance.now() - started > 200 || document.hidden || reduced.matches) return;
+      const now = audio.currentTime;
+      const sweep = audio.createOscillator();
+      const volume = audio.createGain();
+      sweep.frequency.setValueAtTime(950, now);
+      sweep.frequency.exponentialRampToValueAtTime(340, now + .91);
+      sweep.frequency.setValueAtTime(790, now + .98);
+      sweep.frequency.exponentialRampToValueAtTime(1080, now + 1.06);
+      volume.gain.setValueAtTime(0, now);
+      volume.gain.linearRampToValueAtTime(.018, now + .12);
+      volume.gain.linearRampToValueAtTime(0, now + .94);
+      volume.gain.setValueAtTime(0, now + .98);
+      volume.gain.linearRampToValueAtTime(.014, now + 1);
+      volume.gain.linearRampToValueAtTime(0, now + 1.14);
+      sweep.connect(volume).connect(audio.destination);
+      sweep.start(now);
+      sweep.stop(now + 1.15);
+    } catch {
+      // The visual scan still works when the browser disallows audio.
+    }
   }
+  function scan() {
+    if (reduced.matches || portrait.classList.contains('scanning')) return;
+    portrait.classList.add('scanning');
+    scanSound();
+  }
+  portrait.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') scan();
+  });
+  portrait.addEventListener('click', scan);
+  function endScan(event) {
+    if (event.animationName === 'scan-grid') portrait.classList.remove('scanning');
+  }
+  portrait.addEventListener('animationend', endScan);
+  portrait.addEventListener('animationcancel', endScan);
+
+  // Delegate to include project and blog cards loaded after the initial render.
+  const panel = document.querySelector('.main-content');
+  let litCard;
+  function clearLight() {
+    if (!litCard) return;
+    litCard.style.removeProperty('--x');
+    litCard.style.removeProperty('--y');
+    litCard = null;
+  }
+  panel.addEventListener('pointermove', event => {
+    if (reduced.matches || event.pointerType !== 'mouse') return;
+    const card = event.target.closest('.service-item, .project-item > a, .blog-post-item > a, .tech-stack');
+    if (litCard !== card) clearLight();
+    if (!card) return;
+    litCard = card;
+    const bounds = card.getBoundingClientRect();
+    card.style.setProperty('--x', (event.clientX - bounds.left) + 'px');
+    card.style.setProperty('--y', (event.clientY - bounds.top) + 'px');
+  });
+  panel.addEventListener('pointerleave', clearLight);
+  panel.addEventListener('scroll', clearLight, { passive: true });
+  reduced.addEventListener('change', clearLight);
 })();

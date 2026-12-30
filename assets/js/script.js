@@ -5,12 +5,29 @@ const sidebar = $('[data-sidebar]');
 const contactButton = $('[data-sidebar-btn]');
 const content = $('.main-content');
 
+const contactDetails = $('.sidebar-info_more');
 function showContacts(open) {
+  if (!open) contactDetails.scrollTop = 0;
   sidebar.classList.toggle('active', open);
   contactButton.setAttribute('aria-expanded', String(open));
 }
 
 contactButton.onclick = () => showContacts(!sidebar.classList.contains('active'));
+const emailLink = sidebar.querySelector('a[href^="mailto:"]');
+const emailStatus = $('#email-status');
+let copyTimer;
+$('.copy-email').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(emailLink.textContent.trim());
+    emailStatus.textContent = 'Copied!';
+  } catch {
+    const selection = window.getSelection();
+    selection.selectAllChildren(emailLink);
+    emailStatus.textContent = 'Copy manually';
+  }
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => { emailStatus.textContent = 'Email'; }, 2500);
+};
 document.addEventListener('click', event => {
   if (!sidebar.contains(event.target)) showContacts(false);
   if (!event.target.closest('.filter-select-box')) toggleSelect(false);
@@ -42,6 +59,71 @@ setInterval(greet, 60000);
 document.addEventListener('visibilitychange', greet);
 
 const links = document.querySelectorAll('[data-nav-link]');
+
+// Normalized paths start at the bottom so each trace meets the ascending light.
+function addTrace(parent, path, delay) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  const outline = document.createElementNS(svg.namespaceURI, 'path');
+  svg.setAttribute('class', 'timeline-trace');
+  svg.setAttribute('viewBox', '0 0 48 48');
+  svg.setAttribute('aria-hidden', 'true');
+  outline.setAttribute('d', path);
+  outline.setAttribute('pathLength', '1');
+  outline.setAttribute('vector-effect', 'non-scaling-stroke');
+  svg.append(outline);
+  parent.append(svg);
+  parent.style.setProperty('--arrival', delay + 'ms');
+}
+
+for (const timeline of document.querySelectorAll('.timeline')) {
+  const items = Array.from(timeline.querySelectorAll('.timeline-item')).reverse();
+  items.forEach((item, i) => {
+    addTrace(item, 'M24 46a22 22 0 1 1 0-44a22 22 0 1 1 0 44', 260 + i * 800);
+  });
+  addTrace(timeline.querySelector('.icon-box'),
+    'M24 48H12A12 12 0 0 1 0 36V12A12 12 0 0 1 12 0H36A12 12 0 0 1 48 12V36A12 12 0 0 1 36 48Z',
+    260 + (items.length - 1) * 800 + 570);
+}
+
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const skills = Array.from(document.querySelectorAll('.skills-item'), row => ({
+  row, label: row.querySelector('data'), bar: row.querySelector('.skill-progress-fill')
+}));
+function paintSkill(skill, progress) {
+  const percent = Math.round(Number(skill.label.value) * progress);
+  if (skill.label.textContent !== percent + '%') skill.label.textContent = percent + '%';
+  skill.bar.style.transform = 'scaleX(' + progress + ')';
+}
+
+const skillObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting || motionPreference.matches || !entry.target.closest('.resume.active')) continue;
+    skillObserver.unobserve(entry.target);
+    const skill = skills.find(item => item.row === entry.target);
+    const start = performance.now();
+    function advance(now) {
+      const elapsed = Math.min(1, Math.max(0, (now - start) / 1250));
+      paintSkill(skill, 1 - (1 - elapsed) ** 2);
+      if (elapsed < 1) skill.frame = requestAnimationFrame(advance);
+    }
+    skill.frame = requestAnimationFrame(advance);
+  }
+}, { threshold: .25 });
+
+function resetSkills(active) {
+  skillObserver.disconnect();
+  for (const skill of skills) {
+    cancelAnimationFrame(skill.frame);
+    if (active && !motionPreference.matches) {
+      paintSkill(skill, 0);
+      skillObserver.observe(skill.row);
+    } else {
+      paintSkill(skill, 1);
+    }
+  }
+}
+motionPreference.addEventListener('change', () => resetSkills(Boolean($('.resume.active'))));
+
 function navigate() {
   const page = Array.from(links).find(link => link.textContent.toLowerCase() === location.hash.slice(1)) || links[0];
   const name = page.textContent.toLowerCase();
@@ -55,6 +137,7 @@ function navigate() {
   }
   showContacts(false);
   scrollToStart();
+  resetSkills(name === 'resume');
   if (name === 'portfolio') loadProjects();
   if (name === 'blog') loadBlog();
 }
@@ -67,45 +150,45 @@ for (const link of links) {
 }
 window.addEventListener('hashchange', navigate);
 
-// Distribute the difference in column heights over the full scroll range.
 const wideLayout = matchMedia('(min-width: 1250px)');
-let travel = 0;
-let scrollRange = 0;
 
-function syncColumns() {
-  if (!wideLayout.matches) return;
-  const progress = scrollRange ? Math.max(0, Math.min(1, scrollY / scrollRange)) : 0;
-  sidebar.style.transform = 'translateY(' + travel * progress + 'px)';
-}
-
-function measureColumns() {
-  sidebar.style.removeProperty('transform');
-  if (!wideLayout.matches) {
-    content.style.removeProperty('--sidebar-height');
-    return;
-  }
-  const height = sidebar.getBoundingClientRect().height;
-  content.style.setProperty('--sidebar-height', height + 'px');
-  travel = Math.max(0, content.getBoundingClientRect().height - height);
-  scrollRange = Math.max(0, document.documentElement.scrollHeight - innerHeight);
-  syncColumns();
-}
-
-const columns = new ResizeObserver(measureColumns);
-columns.observe(sidebar);
-columns.observe(content);
-window.addEventListener('resize', measureColumns);
-window.addEventListener('scroll', syncColumns, { passive: true });
+// Leave edge gestures, text selection, form controls and vertical scrolling to the browser.
+let swipe;
+content.addEventListener('touchstart', event => {
+  swipe = null;
+  if (wideLayout.matches || event.touches.length !== 1 ||
+      event.target.closest('form, button, .filter-select-box, iframe, [contenteditable]')) return;
+  const { clientX: x, clientY: y } = event.touches[0];
+  if (x < 28 || x > innerWidth - 28) return;
+  swipe = { x, y, time: event.timeStamp, top: content.scrollTop };
+}, { passive: true });
+content.addEventListener('touchcancel', () => { swipe = null; });
+content.addEventListener('touchend', event => {
+  const start = swipe;
+  swipe = null;
+  if (!start || event.touches.length || event.timeStamp - start.time > 650 ||
+      Math.abs(content.scrollTop - start.top) > 8 || !window.getSelection().isCollapsed) return;
+  const dx = event.changedTouches[0].clientX - start.x;
+  const dy = event.changedTouches[0].clientY - start.y;
+  if (Math.abs(dx) < Math.max(60, Math.min(110, innerWidth * .17), Math.abs(dy) * 2)) return;
+  const current = Array.from(links).findIndex(link => link.classList.contains('active'));
+  links[current - Math.sign(dx)]?.click();
+}, { passive: true });
 
 const form = $('form[action*="formspree"]');
 const submit = $('[data-form-btn]');
+const requiredText = form.querySelectorAll('[name="fullname"], [name="message"]');
 function validate() {
+  for (const field of requiredText) {
+    field.setCustomValidity(field.value && !field.value.trim() ? 'Please enter more than spaces.' : '');
+  }
   submit.disabled = form.matches(':invalid') || form.hasAttribute('aria-busy');
 }
 form.addEventListener('input', validate);
 window.addEventListener('pageshow', validate);
 form.onsubmit = async event => {
   event.preventDefault();
+  validate();
   if (submit.disabled) return;
   form.setAttribute('aria-busy', 'true');
   validate();

@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="day">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>
     try {
-      if (localStorage.getItem('mert-theme') === 'day') document.documentElement.dataset.theme = 'day';
-    } catch { /* Keep the dark default when storage is disabled. */ }
+      if (localStorage.getItem('mert-theme') === 'night') document.documentElement.dataset.theme = 'night';
+    } catch { /* Keep the light default when storage is disabled. */ }
   </script>
   <title>Mert Koçak | Data Scientist</title>
   <meta name="description" content="Mert Koçak is a data scientist at COLIN’S. Explore his work in retail AI, machine learning and e-commerce, including AiFit Studio and XScout.">
@@ -126,8 +126,8 @@
 
     <aside class="sidebar" data-sidebar>
 
-      <button class="light-pull" type="button" aria-label="Day mode" aria-pressed="false"
-              title="Pull or click to switch to day mode">
+      <button class="light-pull" type="button" aria-label="Day mode" aria-pressed="true"
+              title="Pull or click to switch to night mode">
         <span class="cord" aria-hidden="true">
           <span class="pendant">
             <svg viewBox="0 0 40 54" fill="none" stroke-linecap="round">
@@ -160,10 +160,11 @@
 
       <div class="sidebar-info">
 
-        <figure class="avatar-box">
+        <button type="button" class="avatar-box" aria-label="Scan Mert Koçak’s portrait">
+          <span class="portrait-rim" aria-hidden="true"></span>
           <span class="portrait-scan" aria-hidden="true"></span>
           <img src="./assets/images/profile.jpg" alt="Mert Koçak" width="80" height="107" fetchpriority="high">
-        </figure>
+        </button>
 
         <div class="info-content">
           <h1 class="name" title="Mert Koçak">Mert Koçak</h1>
@@ -192,10 +193,16 @@
             </div>
 
             <div class="contact-info">
-              <p class="contact-title">Email</p>
+              <p class="contact-title" role="status" id="email-status">Email</p>
 
               <a href="mailto:merrtkocak@outlook.com" class="contact-link">merrtkocak@<wbr>outlook.com</a>
             </div>
+            <button type="button" class="copy-email" aria-label="Copy email address" title="Copy email address">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="8" y="8" width="13" height="13" rx="3"/>
+                <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/>
+              </svg>
+            </button>
 
           </li>
 
@@ -384,7 +391,7 @@
 
           <div class="title-wrapper">
             <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
+              <ion-icon name="school-outline" aria-hidden="true"></ion-icon>
             </div>
 
             <h3 class="h3">Education</h3>
@@ -436,7 +443,7 @@
 
           <div class="title-wrapper">
             <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
+              <ion-icon name="briefcase-outline" aria-hidden="true"></ion-icon>
             </div>
 
             <h3 class="h3">Experience</h3>
@@ -543,11 +550,11 @@
 
               <div class="title-wrapper">
                 <h5 class="h5">Artificial Intelligence</h5>
-                <data value="75">75%</data>
+                <data value="90">90%</data>
               </div>
 
               <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 75%;"></div>
+                <div class="skill-progress-fill" style="width: 90%;"></div>
               </div>
 
             </li>
