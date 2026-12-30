@@ -157,8 +157,24 @@ button.light-pull {
   button.light-pull { --length: 22px; top: 39px; right: 3px; }
 }
 @media (max-width: 579px) {
-  button.light-pull { --length: 15px; top: 34px; }
-  .sidebar-info { min-height: 88px; }
+  .sidebar { position: relative; }
+  .sidebar-info { position: static; min-height: 88px; }
+  button.light-pull { --length: 24px; top: 0; right: 5px; height: calc(var(--length) + 36px); }
+  .light-pull::before { width: 12px; height: 5px; }
+  .pendant { width: 26px; height: 35px; left: -11px; }
+  .pendant::before { width: 120px; height: 120px; }
+
+  .info_more-btn {
+    inset: auto auto 0 50%; transform: translateX(-50%);
+    display: grid; place-items: center; width: 52px; height: 23px;
+    padding: 0; border-radius: 14px 14px 0 0; box-shadow: none;
+  }
+  .info_more-btn::after {
+    content: ""; position: absolute; inset: -21px 0 0;
+  }
+  .info_more-btn ion-icon { font-size: 16px; }
+  .info_more-btn[aria-expanded="true"] ion-icon { transform: rotate(180deg); }
+  .sidebar.active { padding-bottom: 44px !important; }
 }
 @media (max-width: 355px) {
   .sidebar-info { gap: 10px; }
